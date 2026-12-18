@@ -1,0 +1,77 @@
+classDiagram
+    direction TB
+
+    class User {
+        +INT id
+        +String name
+        +String surname
+        +String email
+        +String adresse
+        +String ville
+        +String codePostale
+        +String password
+        +String token
+        +Boolean admin
+        +ArrayList~Commande~ commandes
+        +commander()
+        +recu(Livraison livraison)
+    }
+
+    class Commande {
+        +INT idCommande
+        +User user
+        +ArrayList~Livraison~ livraisons
+        +ArrayList~CommandeBoisson~ commandeBoissons
+    }
+
+    class CommandeBoisson {
+        +INT quantite
+        +Commande commande
+        +Boisson boisson
+    }
+
+    class Boisson {
+        +INT idBoisson
+        +String nomBoisson
+        +INT stock
+        +Decimal prixBoisson
+        +ArrayList~CommandeBoisson~ commandeBoissons
+        +ArrayList~BoissonLivreur~ boissonLivreurs
+    }
+
+    class Livraison {
+        +INT idLivraison
+        +Date dateLivraison
+        +Decimal prixLivraison
+        +String adreseLivraison
+        +String villeLivraison
+        +String codePostaleLivraison
+        +Boolean recu
+        +Commande commande
+        +Livreur livreur
+    }
+
+    class Livreur {
+        +INT idLivreur
+        +String nomLivreur
+        +String prenomLivreur
+        +String positionLivreur
+        +ArrayList~Livraison~ livraisons
+        +ArrayList~BoissonLivreur~ boissonLivreurs
+        +ravitalle()
+        +livrer()
+    }
+
+    class BoissonLivreur {
+        +INT quantite
+        +Boisson boisson
+        +Livreur livreur
+    }
+
+    User "1" --> "0..*" Commande : commandes
+    Commande "1" --> "0..*" Livraison : livraisons
+    Livreur "1" --> "0..*" Livraison : livraisons
+    Commande "1" --> "0..*" CommandeBoisson : commandeBoissons
+    Boisson "1" --> "0..*" CommandeBoisson : commandeBoissons
+    Boisson "1" --> "0..*" BoissonLivreur : boissonLivreurs
+    Livreur "1" --> "0..*" BoissonLivreur : boissonLivreurs

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" x-data="landingPage()" x-bind:lang="locale" x-bind:dir="locale === 'ar' ? 'rtl' : 'ltr'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile tyres &amp; neumaticos Costa del sol — 24/7 Tire Assistance</title>
+    <meta name="description" content="On-site tire assistance Costa del Sol. Fast 24/7 response. Call +34 649 85 93 39. Change, repair, inflation.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+Arabic:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html[dir="rtl"] body { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-gray-800 bg-gray-950/90 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 text-lg font-black">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <span class="text-xl font-black tracking-tight">Mobile tyres &amp; neumaticos Costa del sol</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="relative" x-data="{ open: false }">
+                    <button type="button" x-on:click="open = !open" class="flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs font-bold text-gray-200 transition hover:border-orange-500">
+                        <img :src="flags[locale]" alt="" class="h-4 w-6 rounded-sm object-cover">
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div x-show="open" x-on:click.outside="open = false" x-transition class="absolute right-0 mt-2 w-36 rounded-xl border border-gray-700 bg-gray-900 p-1 shadow-2xl">
+                        <template x-for="code in ['en', 'fr', 'es', 'ar', 'nl', 'uk']" :key="code">
+                            <button type="button" x-on:click="locale = code; open = false" class="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold text-gray-200 transition hover:bg-gray-800">
+                                <img :src="flags[code]" alt="" class="h-4 w-6 rounded-sm object-cover">
+                                <span x-text="languageLabels[code]"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+                <a href="tel:+34649859339" class="rounded-full bg-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-400">
+                    <i class="fa-solid fa-phone-volume mr-2"></i><span x-text="t('call')">Call</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative flex min-h-screen items-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 pt-20">
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-2 md:items-center">
+            <div>
+                <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/20 px-4 py-2 text-sm font-semibold text-orange-400">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span x-text="t('badge')">Available 24/7 — Fast response</span>
+                </div>
+
+                <h1 class="mb-6 text-5xl font-black leading-tight md:text-6xl">
+                    <span x-text="t('title_1')">Flat tire?</span><br>
+                    <span class="text-orange-500" x-text="t('title_2')">We are on our way.</span>
+                </h1>
+
+                <p class="mb-8 text-lg leading-relaxed text-gray-400" x-text="t('description')">
+                    On-site tire assistance across the Costa del Sol. Change, repair, inflation: we handle everything.
+                </p>
+
+                <div class="flex flex-col gap-4">
+                    <a href="tel:+34649859339" class="flex items-center justify-center rounded-2xl bg-orange-500 px-8 py-4 text-xl font-black text-white transition hover:bg-orange-400">
+                        <i class="fa-solid fa-phone-volume mr-2"></i>+34 649 85 93 39
+                    </a>
+
+                    <button
+                        type="button"
+                        x-on:click="shareLocation()"
+                        class="flex items-center justify-center rounded-2xl border-2 border-green-500 bg-green-500/10 px-8 py-4 font-bold text-green-400 transition hover:bg-green-500/20"
+                    >
+                        <i class="fa-brands fa-whatsapp mr-2 text-xl"></i>
+                        <span x-text="t('share_location')">Share my location</span>
+                    </button>
+
+                    <a href="#services" class="flex items-center justify-center rounded-2xl border-2 border-gray-600 px-8 py-4 font-bold text-gray-300 transition hover:border-orange-500 hover:text-orange-400">
+                        <span x-text="t('cta')">Our services</span> →
+                    </a>
+                </div>
+
+                <ul class="mt-10 flex flex-wrap gap-6 text-sm text-gray-400">
+                    <template x-for="(feature, index) in t('features')" :key="index">
+                        <li class="flex items-center gap-2">
+                            <span class="text-green-400"><i class="fa-solid fa-circle-check"></i></span>
+                            <span x-text="feature"></span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl border border-gray-700 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&amp;q=80" alt="Tire assistance Costa del Sol" class="h-80 w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-gray-900 py-24">
+        <div class="mx-auto max-w-7xl px-4">
+            <div class="mb-14 text-center">
+                <h2 class="text-4xl font-black" x-text="t('services_title')">Everything for your tires</h2>
+                <p class="mx-auto mt-4 max-w-xl text-gray-400" x-text="t('services_description')">From highway flat tires to seasonal swap, we have a solution.</p>
+            </div>
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <template x-for="(service, index) in t('services')" :key="index">
+                    <article class="rounded-3xl border border-gray-700 bg-gray-800 p-8">
+                        <div class="mb-4 text-5xl"><i :class="service.icon"></i></div>
+                        <h3 class="mb-2 text-xl font-bold" x-text="service.title"></h3>
+                        <p class="text-sm text-gray-400" x-text="service.description"></p>
+                    </article>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-gray-950 py-24">
+        <div class="mx-auto max-w-7xl px-4">
+            <div class="mb-14 text-center">
+                <h2 class="text-4xl font-black" x-text="t('contact_title')">Contact us</h2>
+            </div>
+            <div class="grid gap-8 md:grid-cols-3">
+                <article class="rounded-3xl border border-gray-700 bg-gray-800 p-8 text-center">
+                    <div class="mb-3 text-5xl"><i class="fa-solid fa-phone"></i></div>
+                    <h3 class="mb-2 text-lg font-bold" x-text="t('phone_label')">Phone</h3>
+                    <a href="tel:+34649859339" class="text-xl font-black text-orange-400">+34 649 85 93 39</a>
+                </article>
+                <article class="rounded-3xl border border-gray-700 bg-gray-800 p-8 text-center">
+                    <div class="mb-3 text-5xl"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3 class="mb-2 text-lg font-bold" x-text="t('zone_label')">Coverage area</h3>
+                    <p class="font-semibold text-gray-300">Costa del Sol</p>
+                </article>
+                <article class="rounded-3xl border border-gray-700 bg-gray-800 p-8 text-center">
+                    <div class="mb-3 text-5xl"><i class="fa-regular fa-clock"></i></div>
+                    <h3 class="mb-2 text-lg font-bold" x-text="t('arrival_label')">Arrival time</h3>
+                    <p class="text-2xl font-black text-orange-400">~ 30 min</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-800 bg-gray-950 py-10">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-gray-500 md:flex-row">
+            <p>© 2026 Mobile tyres &amp; neumaticos Costa del sol — Tire roadside service</p>
+            <a href="tel:+34649859339" class="font-bold text-orange-400"><i class="fa-solid fa-phone mr-2"></i>+34 649 85 93 39</a>
+        </div>
+    </footer>
+
+    <a href="tel:+34649859339" class="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-3xl text-white shadow-2xl sm:hidden" aria-label="Call">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <script>
+        function landingPage() {
+            return {
+                locale: 'en',
+                whatsappPhone: '34649859339',
+
+                flags: {
+                    fr: 'https://flagcdn.com/w80/fr.png',
+                    en: 'https://flagcdn.com/w80/gb.png',
+                    es: 'https://flagcdn.com/w80/es.png',
+                    ar: 'https://flagcdn.com/w80/ma.png',
+                    nl: 'https://flagcdn.com/w80/nl.png',
+                    uk: 'https://flagcdn.com/w80/ua.png',
+                },
+
+                languageLabels: {
+                    fr: 'Français',
+                    es: 'Español',
+                    en: 'English',
+                    ar: 'العربية (المغرب)',
+                    nl: 'Nederlands',
+                    uk: 'Українська',
+                },
+
+                translations: {
+                    fr: {
+                        call: 'Appeler',
+                        badge: 'Disponible 24h/7 — Intervention rapide',
+                        title_1: 'Pneu crevé ?',
+                        title_2: 'On arrive vite.',
+                        description: 'Dépannage pneus sur place, partout dans la région Costa del Sol. Changement, réparation, re-gonflage : on s\'occupe de tout.',
+                        share_location: 'Partagez ma localisation',
+                        cta: 'Nos services',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'Impossible d\'obtenir votre position. Vérifiez les autorisations de localisation.',
+                        location_unsupported: 'La géolocalisation n\'est pas disponible sur cet appareil.',
+                        features: ['Arrivée en 30 min', 'Devis gratuit', 'Techniciens certifiés'],
+                        services_title: 'Tout pour vos pneus',
+                        services_description: 'Du pneu crevé sur l\'autoroute jusqu\'au changement saisonnier, nous avons la solution.',
+                        contact_title: 'Nous contacter',
+                        phone_label: 'Téléphone',
+                        zone_label: 'Zone couverte',
+                        arrival_label: 'Temps d\'arrivée',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'Changement de pneu', description: 'Remplacement rapide de votre pneu crevé directement sur place.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'Réparation de crevaison', description: 'Patch ou bouchon interne posé proprement.' },
+                            { icon: 'fa-solid fa-wind', title: 'Re-gonflage d\'urgence', description: 'Re-gonflage sur place avec vérification de pression.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'Équilibrage de roues', description: 'Moins de vibrations, plus de confort et de sécurité.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'Changement saisonnier', description: 'Passage été/hiver avec contrôle d\'usure.' },
+                            { icon: 'fa-solid fa-car-side', title: 'Dépannage autoroutier', description: 'Intervention rapide partout dans le Costa del Sol.' },
+                        ],
+                    },
+                    en: {
+                        call: 'Call',
+                        badge: 'Available 24/7 — Fast response',
+                        title_1: 'Flat tire?',
+                        title_2: 'We are on our way.',
+                        description: 'On-site tire assistance across the Costa del Sol. Change, repair, inflation: we handle everything.',
+                        share_location: 'Share my location',
+                        cta: 'Our services',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'Unable to get your location. Please check location permissions.',
+                        location_unsupported: 'Geolocation is not available on this device.',
+                        features: ['Arrival in 30 min', 'Free estimate', 'Certified technicians'],
+                        services_title: 'Everything for your tires',
+                        services_description: 'From highway flat tires to seasonal swap, we have a solution.',
+                        contact_title: 'Contact us',
+                        phone_label: 'Phone',
+                        zone_label: 'Coverage area',
+                        arrival_label: 'Arrival time',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'Tire change', description: 'Fast replacement directly on-site.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'Puncture repair', description: 'Professional internal patch or plug.' },
+                            { icon: 'fa-solid fa-wind', title: 'Emergency inflation', description: 'Quick inflation and pressure check.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'Wheel balancing', description: 'Reduce vibration, improve comfort.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'Seasonal swap', description: 'Summer/winter switch with inspection.' },
+                            { icon: 'fa-solid fa-car-side', title: 'Highway support', description: 'Rapid intervention anywhere in the area.' },
+                        ],
+                    },
+                    ar: {
+                        call: 'اتصل',
+                        badge: 'متاح 24/7 — تدخل سريع',
+                        title_1: 'إطار مثقوب؟',
+                        title_2: 'نحن في الطريق.',
+                        description: 'مساعدة الإطارات في المكان، في جميع أنحاء Costa del Sol. تغيير، إصلاح، نفخ: نحن نعتني بكل شيء.',
+                        share_location: 'شارك موقعي',
+                        cta: 'خدماتنا',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'تعذر الحصول على موقعك. يرجى التحقق من أذونات الموقع.',
+                        location_unsupported: 'تحديد الموقع غير متاح على هذا الجهاز.',
+                        features: ['الوصول في 30 دقيقة', 'تقدير مجاني', 'فنيون معتمدون'],
+                        services_title: 'كل ما تحتاجه لإطاراتك',
+                        services_description: 'من الإطار المثقوب على الطريق السريع إلى التبديل الموسمي، لدينا الحل.',
+                        contact_title: 'اتصل بنا',
+                        phone_label: 'الهاتف',
+                        zone_label: 'منطقة التغطية',
+                        arrival_label: 'وقت الوصول',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'تغيير الإطار', description: 'استبدال سريع مباشرة في المكان.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'إصلاح الثقب', description: 'ترقيع أو سد داخلي بشكل احترافي.' },
+                            { icon: 'fa-solid fa-wind', title: 'نفخ طارئ', description: 'نفخ سريع مع فحص الضغط.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'موازنة العجلات', description: 'تقليل الاهتزاز وراحة أكبر.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'تبديل موسمي', description: 'تبديل صيف/شتاء مع فحص التآكل.' },
+                            { icon: 'fa-solid fa-car-side', title: 'مساعدة على الطريق السريع', description: 'تدخل سريع في أي مكان.' },
+                        ],
+                    },
+                    es: {
+                        call: 'Llamar',
+                        badge: 'Disponible 24/7 — Intervencion rapida',
+                        title_1: 'Pinchazo?',
+                        title_2: 'Llegamos rapido.',
+                        description: 'Asistencia de neumaticos en carretera, en toda la Costa del Sol.',
+                        share_location: 'Comparte mi ubicacion',
+                        cta: 'Nuestros servicios',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'No se pudo obtener su ubicacion. Compruebe los permisos de localizacion.',
+                        location_unsupported: 'La geolocalizacion no esta disponible en este dispositivo.',
+                        features: ['Llegada en 30 min', 'Presupuesto gratis', 'Tecnicos certificados'],
+                        services_title: 'Todo para sus neumaticos',
+                        services_description: 'Desde pinchazo en autopista hasta cambio estacional.',
+                        contact_title: 'Contacto',
+                        phone_label: 'Telefono',
+                        zone_label: 'Zona cubierta',
+                        arrival_label: 'Tiempo de llegada',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'Cambio de neumatico', description: 'Sustitucion rapida en el lugar.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'Reparacion de pinchazo', description: 'Parche profesional y seguro.' },
+                            { icon: 'fa-solid fa-wind', title: 'Inflado de emergencia', description: 'Inflado y control de presion.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'Equilibrado', description: 'Conduccion mas estable y comoda.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'Cambio estacional', description: 'Cambio verano/invierno con revision.' },
+                            { icon: 'fa-solid fa-car-side', title: 'Asistencia en autopista', description: 'Llegamos donde este.' },
+                        ],
+                    },
+                    nl: {
+                        call: 'Bellen',
+                        badge: '24/7 beschikbaar — Snelle interventie',
+                        title_1: 'Lekke band?',
+                        title_2: 'Wij komen snel.',
+                        description: 'Mobiele bandenservice in de hele Costa del Sol.',
+                        share_location: 'Deel mijn locatie',
+                        cta: 'Onze diensten',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'Kan uw locatie niet ophalen. Controleer de locatierechten.',
+                        location_unsupported: 'Geolocatie is niet beschikbaar op dit apparaat.',
+                        features: ['Aankomst in 30 min', 'Gratis offerte', 'Gecertificeerde technici'],
+                        services_title: 'Alles voor uw banden',
+                        services_description: 'Van lekke band op de snelweg tot seizoenswissel.',
+                        contact_title: 'Contact',
+                        phone_label: 'Telefoon',
+                        zone_label: 'Dekkingsgebied',
+                        arrival_label: 'Aankomsttijd',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'Bandenwissel', description: 'Snelle vervanging direct ter plaatse.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'Lekreparatie', description: 'Professionele interne plug of patch.' },
+                            { icon: 'fa-solid fa-wind', title: 'Nood oppompen', description: 'Snel oppompen en drukcontrole.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'Wielbalancering', description: 'Minder trillingen, meer comfort.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'Seizoenswissel', description: 'Zomer/winter wissel met controle.' },
+                            { icon: 'fa-solid fa-car-side', title: 'Snelweghulp', description: 'Snelle interventie waar u ook bent.' },
+                        ],
+                    },
+                    uk: {
+                        call: 'Подзвонити',
+                        badge: 'Доступно 24/7 — Швидкий виїзд',
+                        title_1: 'Прокололи шину?',
+                        title_2: 'Ми вже їдемо.',
+                        description: 'Мобільний сервіс шин по Costa del Sol.',
+                        share_location: 'Поділіться моєю локацією',
+                        cta: 'Наші послуги',
+                        location_message: 'Voici ma localisation',
+                        location_error: 'Не вдалося отримати ваше місцезнаходження. Перевірте дозволи на геолокацію.',
+                        location_unsupported: 'Геолокація недоступна на цьому пристрої.',
+                        features: ['Приїзд за 30 хв', 'Безкоштовний розрахунок', 'Сертифіковані майстри'],
+                        services_title: 'Все для ваших шин',
+                        services_description: 'Від проколу на трасі до сезонної заміни.',
+                        contact_title: 'Контакт',
+                        phone_label: 'Телефон',
+                        zone_label: 'Зона покриття',
+                        arrival_label: 'Час прибуття',
+                        services: [
+                            { icon: 'fa-solid fa-compact-disc', title: 'Заміна шини', description: 'Швидка заміна прямо на місці.' },
+                            { icon: 'fa-solid fa-screwdriver-wrench', title: 'Ремонт проколу', description: 'Професійний ремонт шини.' },
+                            { icon: 'fa-solid fa-wind', title: 'Аварійна підкачка', description: 'Швидка підкачка та перевірка тиску.' },
+                            { icon: 'fa-solid fa-scale-balanced', title: 'Балансування коліс', description: 'Менше вібрацій, більше комфорту.' },
+                            { icon: 'fa-regular fa-snowflake', title: 'Сезонна заміна', description: 'Заміна літо/зима з перевіркою.' },
+                            { icon: 'fa-solid fa-car-side', title: 'Допомога на трасі', description: 'Швидкий виїзд у будь-яку точку.' },
+                        ],
+                    },
+                },
+
+                t(key) {
+                    return this.translations[this.locale][key];
+                },
+
+                shareLocation() {
+                    const strings = this.translations[this.locale];
+
+                    if (! navigator.geolocation) {
+                        alert(strings.location_unsupported);
+
+                        return;
+                    }
+
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const { latitude, longitude } = position.coords;
+                            const mapsUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
+                            const message = `${strings.location_message} : ${mapsUrl}`;
+                            const whatsappUrl = `https://wa.me/${this.whatsappPhone}?text=${encodeURIComponent(message)}`;
+
+                            window.open(whatsappUrl, '_blank');
+                        },
+                        () => {
+                            alert(strings.location_error);
+                        },
+                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+                    );
+                },
+            };
+        }
+    </script>
+</body>
+</html>

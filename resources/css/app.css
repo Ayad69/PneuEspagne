@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@keyframes gradient-shift {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes float-soft {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@utility animated-bg {
+    background: linear-gradient(120deg, #020617, #0f172a, #172554, #0f172a);
+    background-size: 300% 300%;
+    animation: gradient-shift 14s ease infinite;
+}
+
+@utility glass-card {
+    @apply border border-slate-700/80 bg-slate-900/65 backdrop-blur-md transition duration-300;
+}
+
+@utility hover-lift {
+    @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/30;
+}
+
+@utility floating-soft {
+    animation: float-soft 5.2s ease-in-out infinite;
+}
+
+@utility glow-pulse {
+    animation: pulse-glow 3.2s ease-in-out infinite;
+}

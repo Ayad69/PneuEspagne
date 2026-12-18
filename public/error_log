@@ -1,0 +1,20 @@
+[25-Apr-2026 21:16:36 UTC] PHP Warning:  require(/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:36 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/bone0227/sites/assistancepneulyon.fr/public/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:37 UTC] PHP Warning:  require(/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:37 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/bone0227/sites/assistancepneulyon.fr/public/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:37 UTC] PHP Warning:  require(/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:37 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/bone0227/sites/assistancepneulyon.fr/public/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:38 UTC] PHP Warning:  require(/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
+[25-Apr-2026 21:16:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/bone0227/sites/assistancepneulyon.fr/public/../vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/bone0227/sites/assistancepneulyon.fr/public/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/bone0227/sites/assistancepneulyon.fr/public/index.php on line 14
